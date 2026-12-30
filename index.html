@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f2">
+  <meta name="description" content="İlaçlarınızı, stok durumunuzu ve rapor tarihlerinizi kolayca takip edin.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Ezza Dolabı — İlaç takibi</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Ezza Dolabı ana sayfa">
+        <span class="brand-mark">e<span>+</span></span>
+        <span><strong>ezza</strong><small>SAĞLIK DOLABIN</small></span>
+      </a>
+      <nav class="side-nav" aria-label="Ana menü">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span> Genel Bakış</button>
+        <button class="nav-item" data-view="medicines"><span class="nav-icon">✚</span> İlaçlarım</button>
+        <button class="nav-item" data-view="calendar"><span class="nav-icon">▦</span> Takvim</button>
+        <button class="nav-item" data-view="reports"><span class="nav-icon">▤</span> Raporlar</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon">♧</span><strong>Bilgilerin cihazında</strong><p>İlaç ve takip verilerin bu tarayıcıda saklanır.</p></div>
+        <button class="nav-item" id="install-button" hidden><span class="nav-icon">⇩</span> Uygulamayı yükle</button>
+        <span class="version-note">Ezza Dolabı · Kişisel takip aracı</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow" id="today-label">BUGÜN</span>
+          <h1 id="page-title">Günaydın, hoş geldin</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="notification-button" aria-label="Uyarıları görüntüle" title="Uyarılar">♧<i class="notification-dot"></i></button>
+          <button class="profile-button" aria-label="Profil">E</button>
+        </div>
+      </header>
+
+      <section class="view active" id="overview-view">
+        <div class="welcome-banner">
+          <div class="welcome-copy">
+            <span class="banner-kicker">KENDİNE İYİ BAKMAK BURADAN BAŞLAR</span>
+            <h2>Sağlığın, <em>kontrolünde.</em></h2>
+            <p>İlaçlarını takip et, bugününü daha huzurlu geçir.</p>
+          </div>
+          <div class="banner-art" aria-hidden="true"><div class="sun"></div><div class="plant plant-one"></div><div class="plant plant-two"></div><div class="pill">✚</div></div>
+          <span class="banner-leaf leaf-one"></span><span class="banner-leaf leaf-two"></span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Aktif ilaçlar</span><span class="stat-icon mint">✚</span></div><strong id="active-count">0</strong><small>takibindeki ilaç</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Bugünkü plan</span><span class="stat-icon peach">◷</span></div><strong id="today-doses">0</strong><small>ilaç / günlük doz</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Stok uyarısı</span><span class="stat-icon lilac">!</span></div><strong id="low-count">0</strong><small>yenileme zamanı yaklaşıyor</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Rapor takibi</span><span class="stat-icon yellow">▤</span></div><strong id="report-count">0</strong><small>rapor yenileme gerekiyor</small></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel today-panel">
+            <div class="section-heading"><div><span class="eyebrow">GÜNLÜK RUTİN</span><h2>Bugünkü ilaçların</h2></div><button class="text-button" data-open-view="calendar">Takvime git <span>→</span></button></div>
+            <div id="today-list" class="medicine-list"></div>
+          </section>
+          <section class="panel reminders-panel">
+            <div class="section-heading"><div><span class="eyebrow">AKLINDA OLSUN</span><h2>Hatırlatmalar</h2></div><span class="round-icon">✧</span></div>
+            <div id="reminders-list" class="reminders-list"></div>
+          </section>
+        </div>
+
+        <section class="panel quick-panel">
+          <div class="section-heading"><div><span class="eyebrow">BAŞLAMAK ÇOK KOLAY</span><h2>İlaç dolabını hazırla</h2></div></div>
+          <div class="quick-actions">
+            <button class="quick-action" id="quick-add"><span class="quick-icon mint">＋</span><span><strong>İlaç ekle</strong><small>Bilgileri kendin gir</small></span><b>→</b></button>
+            <button class="quick-action" id="quick-photo"><span class="quick-icon peach">▧</span><span><strong>Fotoğraftan ekle</strong><small>Kutu veya reçeteyi okut</small></span><b>→</b></button>
+            <button class="quick-action" id="quick-report"><span class="quick-icon lilac">▤</span><span><strong>Doktor özeti</strong><small>Takibini dışa aktar</small></span><b>→</b></button>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="medicines-view">
+        <div class="page-intro"><div><span class="eyebrow">İLAÇ DOLABIN</span><h2>İlaçlarım</h2><p>İlaç bilgilerini ve stok durumunu tek yerde gör.</p></div><button class="primary-button" id="add-medicine-button">＋ <span>İlaç ekle</span></button></div>
+        <div id="medicine-cards" class="medicine-cards"></div>
+        <div id="empty-medicines" class="empty-state"><span class="empty-illustration">✚</span><h3>Henüz ilaç eklemedin</h3><p>İlaçlarını ekleyerek stok ve rapor takibine başlayabilirsin.</p><button class="primary-button" data-open-form>İlk ilacını ekle</button></div>
+      </section>
+
+      <section class="view" id="calendar-view">
+        <div class="page-intro"><div><span class="eyebrow">DOZ GÜNLÜĞÜ</span><h2>Takvim</h2><p>Günlük ilaç durumlarını işaretle.</p></div><div class="month-switch"><button class="icon-button" id="month-prev" aria-label="Önceki ay">‹</button><strong id="month-label"></strong><button class="icon-button" id="month-next" aria-label="Sonraki ay">›</button></div></div>
+        <div class="panel calendar-panel"><div class="calendar-weekdays"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div><div id="calendar-grid" class="calendar-grid"></div></div>
+        <div class="panel day-detail"><div class="section-heading"><div><span class="eyebrow">SEÇİLİ GÜN</span><h2 id="selected-date-label"></h2></div><span class="status-legend"><i class="taken-dot"></i> Alındı <i class="deferred-dot"></i> Ertelendi <i class="missed-dot"></i> Atlandı</span></div><div id="day-list" class="medicine-list"></div></div>
+      </section>
+
+      <section class="view" id="reports-view">
+        <div class="page-intro"><div><span class="eyebrow">DOKTORUNLA PAYLAŞ</span><h2>Raporlar</h2><p>İlaç ve doz geçmişinin özetini hazırla.</p></div><div class="report-actions"><button class="secondary-button" id="export-csv">↓ CSV indir</button><button class="primary-button" id="export-pdf">▤ PDF / Yazdır</button></div></div>
+        <div class="report-summary" id="report-summary"></div>
+        <section class="panel report-table-panel"><div class="section-heading"><div><span class="eyebrow">İLAÇ LİSTESİ</span><h2>Aktif ilaçların</h2></div></div><div class="table-wrap"><table><thead><tr><th>İLAÇ</th><th>DOZ</th><th>KALAN STOK</th><th>TAHMİNİ BİTİŞ</th><th>RAPOR BİTİŞİ</th></tr></thead><tbody id="report-medicines"></tbody></table></div></section>
+        <section class="panel report-table-panel"><div class="section-heading"><div><span class="eyebrow">SON 30 GÜN</span><h2>Doz geçmişi</h2></div></div><div class="table-wrap"><table><thead><tr><th>TARİH</th><th>İLAÇ</th><th>DURUM</th></tr></thead><tbody id="report-logs"></tbody></table></div></section>
+        <p class="medical-note">Bu uygulama kişisel takip ve bilgilendirme amaçlıdır; ilaç kullanımına ilişkin kararlar için doktoruna veya eczacına danış.</p>
+      </section>
+      <footer class="footer-note">Ezza Dolabı · Kişisel kullanım içindir. Tıbbi öneri yerine geçmez.</footer>
+    </main>
+  </div>
+
+  <dialog id="medicine-dialog" class="app-dialog">
+    <form id="medicine-form" method="dialog">
+      <div class="dialog-header"><div><span class="eyebrow">İLAÇ TAKİBİ</span><h2 id="dialog-title">Yeni ilaç ekle</h2></div><button type="button" class="icon-button close-dialog" aria-label="Kapat">×</button></div>
+      <div class="form-grid">
+        <label class="wide">İlaç adı <span class="required">*</span><input name="name" required maxlength="100" placeholder="Örn. D vitamini"></label>
+        <label>Doz birimi<select name="unit"><option>tablet</option><option>kapsül</option><option>damla</option><option>ml</option><option>puf</option><option>saşe</option><option>adet</option></select></label>
+        <label>Günlük doz <span class="required">*</span><div class="input-suffix"><input name="dailyDose" type="number" required min="0.01" step="0.01" value="1"><span id="unit-suffix">tablet / gün</span></div></label>
+        <label class="wide">Kutu / paket adedi <span class="required">*</span><div class="input-suffix"><input name="packages" type="number" required min="0" step="1" value="1"><span>kutu</span></div></label>
+        <label class="wide">Bir kutudaki toplam miktar <span class="required">*</span><div class="input-suffix"><input name="unitsPerPackage" type="number" required min="0.01" step="0.01" value="30"><span id="package-unit-suffix">tablet / kutu</span></div></label>
+        <label>Mevcut kalan miktar <span class="required">*</span><input name="remaining" type="number" required min="0" step="0.01" value="30"></label>
+        <label>Stok uyarı eşiği<input name="lowThreshold" type="number" min="0" step="0.01" value="7"></label>
+        <label>Rapor bitiş tarihi<input name="reportEnd" type="date"></label>
+        <label>Renk<select name="color"><option value="mint">Adaçayı</option><option value="peach">Şeftali</option><option value="lilac">Lavanta</option><option value="yellow">Limon</option><option value="blue">Gökyüzü</option></select></label>
+        <label class="wide">Kullanım notu<textarea name="notes" rows="2" maxlength="240" placeholder="Örn. Yemekten sonra"></textarea></label>
+      </div>
+      <p class="form-hint">Paket bilgileri toplam stok hesabı içindir. Kalan miktarı güncel duruma göre düzenleyebilirsin.</p>
+      <div class="dialog-actions"><button type="button" class="secondary-button close-dialog">Vazgeç</button><button type="submit" class="primary-button">Kaydet</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="photo-dialog" class="app-dialog photo-dialog">
+    <div class="dialog-header"><div><span class="eyebrow">FOTOĞRAFTAN TASLAK</span><h2>İlaçlarını okut</h2><p>Kutu, reçete veya ilaç dolabı fotoğrafı seç.</p></div><button type="button" class="icon-button close-dialog" aria-label="Kapat">×</button></div>
+    <label class="upload-area" id="upload-area"><span class="upload-icon">▧</span><strong>Fotoğrafları seç veya buraya bırak</strong><small>Birden fazla fotoğraf ekleyebilirsin · JPG, PNG, WEBP</small><input id="photo-input" type="file" accept="image/*" multiple hidden></label>
+    <div id="ocr-progress" class="ocr-progress" hidden><span class="spinner"></span><span id="ocr-status">Görüntüler okunuyor…</span></div>
+    <div id="photo-drafts" class="photo-drafts"></div>
+    <div class="photo-privacy">🔒 Fotoğraflar cihazında işlenir. OCR için ilk kullanımda ücretsiz Tesseract kütüphanesi internetten yüklenir.</div>
+    <div class="dialog-actions"><button type="button" class="secondary-button close-dialog">Kapat</button><button type="button" class="primary-button" id="save-drafts" disabled>Onayla ve ilaç ekle</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

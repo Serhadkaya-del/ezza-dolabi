@@ -1,0 +1,19 @@
+{
+  "name": "Ezza Dolabı — İlaç Takibi",
+  "short_name": "Ezza Dolabı",
+  "description": "İlaç, stok ve rapor takip uygulaması",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f9f6",
+  "theme_color": "#f4f7f2",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
